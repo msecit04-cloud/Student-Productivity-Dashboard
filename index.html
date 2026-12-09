@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow – Student Productivity Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <span class="brand-name">StudyFlow</span>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-view="all">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+        <span>All Tasks</span>
+        <em class="badge" id="badgeAll">0</em>
+      </button>
+      <button class="nav-item" data-view="pending">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Pending Tasks</span>
+        <em class="badge" id="badgePending">0</em>
+      </button>
+      <button class="nav-item" data-view="completed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+        <span>Completed Tasks</span>
+        <em class="badge" id="badgeCompleted">0</em>
+      </button>
+      <button class="nav-item" data-view="add">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        <span>Add New Task</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-card">
+      <p class="sc-title">Stay on track</p>
+      <p class="sc-text" id="sidebarTip">Small steps every day beat last-minute rushes.</p>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="topbar-text">
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSubtitle">Welcome back! Here is your productivity overview.</p>
+      </div>
+      <div class="topbar-right">
+        <span class="date-chip" id="todayChip"></span>
+        <button class="btn btn-primary" id="quickAddBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="hide-sm">New Task</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== DASHBOARD VIEW ===== -->
+    <section class="view active" id="view-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div><p class="stat-label">Total Tasks</p><h3 id="statTotal">0</h3></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><p class="stat-label">Pending</p><h3 id="statPending">0</h3></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div>
+          <div><p class="stat-label">Completed</p><h3 id="statCompleted">0</h3></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+          <div><p class="stat-label">Overdue</p><h3 id="statOverdue">0</h3></div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="card progress-card">
+          <div class="card-head">
+            <h2>Overall Progress</h2>
+            <span class="percent-big" id="percentText">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="muted" id="progressNote">Add some tasks to get started.</p>
+          <div class="mini-split">
+            <div><span class="dot academic"></span> Academic <strong id="catAcademic">0</strong></div>
+            <div><span class="dot personal"></span> Personal <strong id="catPersonal">0</strong></div>
+            <div><span class="dot high"></span> High priority pending <strong id="highPending">0</strong></div>
+          </div>
+        </div>
+
+        <div class="card upcoming-card">
+          <div class="card-head">
+            <h2>Upcoming Deadlines</h2>
+            <button class="link-btn" data-view="pending">View all</button>
+          </div>
+          <ul class="upcoming-list" id="upcomingList"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Recent Tasks</h2>
+          <button class="link-btn" data-view="all">See all</button>
+        </div>
+        <div class="task-list" id="recentList"></div>
+      </div>
+    </section>
+
+    <!-- ===== TASK LIST VIEW (All / Pending / Completed) ===== -->
+    <section class="view" id="view-list">
+      <div class="card toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" placeholder="Search tasks by title..." />
+        </div>
+        <select id="filterCategory">
+          <option value="all">All Categories</option>
+          <option value="Academic">Academic</option>
+          <option value="Personal">Personal</option>
+        </select>
+        <select id="filterPriority">
+          <option value="all">All Priorities</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <select id="sortBy">
+          <option value="due">Sort: Due date</option>
+          <option value="priority">Sort: Priority</option>
+          <option value="newest">Sort: Newest</option>
+        </select>
+        <button class="btn btn-ghost" id="clearFilters">Reset</button>
+      </div>
+      <div class="task-list" id="taskList"></div>
+    </section>
+
+    <!-- ===== ADD / EDIT VIEW ===== -->
+    <section class="view" id="view-add">
+      <div class="card form-card">
+        <div class="card-head">
+          <h2 id="formTitle">Add New Task</h2>
+        </div>
+        <form id="taskForm" novalidate>
+          <input type="hidden" id="taskId" />
+
+          <div class="field">
+            <label for="title">Task Title <span class="req">*</span></label>
+            <input type="text" id="title" maxlength="80" placeholder="e.g. Submit DBMS assignment" />
+            <small class="error" id="titleError"></small>
+          </div>
+
+          <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" rows="4" maxlength="400" placeholder="Add some details (optional)"></textarea>
+          </div>
+
+          <div class="row-3">
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category">
+                <option value="Academic">Academic</option>
+                <option value="Personal">Personal</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dueDate">Due Date <span class="req">*</span></label>
+              <input type="date" id="dueDate" />
+              <small class="error" id="dateError"></small>
+            </div>
+            <div class="field">
+              <label for="priority">Priority</label>
+              <select id="priority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="max-width:240px">
+            <label for="status">Status</label>
+            <select id="status">
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="saveBtn">Save Task</button>
+            <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ DELETE MODAL ============ -->
+  <div class="modal" id="deleteModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+      </div>
+      <h3>Delete this task?</h3>
+      <p id="deleteText" class="muted">This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="deleteCancel">Cancel</button>
+        <button class="btn btn-danger" id="deleteConfirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
